@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "28613844211",
+    "project_id": "smartkasirnaafia",
+    "storage_bucket": "smartkasirnaafia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:28613844211:android:eadb2962487f6b5cd66b86",
+        "android_client_info": {
+          "package_name": "com.example.uas_pemrograman_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAP5ZyskoQaSEe1C8iEUuZJBXLW251-FmM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

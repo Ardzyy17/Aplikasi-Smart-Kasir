@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEF9F3">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvLaporan"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="90dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#4E342E"
+                android:orientation="vertical"
+                android:padding="24dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Laporan &amp; Riwayat"
+                    android:textColor="@android:color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvDateLaporan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Memuat tanggal..."
+                    android:textColor="#BCAAA4"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Omzet Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardBackgroundColor="#432C26"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOTAL OMZET HARI INI"
+                        android:textColor="#BCAAA4"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvTotalOmzet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 0"
+                        android:textColor="@android:color/white"
+                        android:textSize="36sp"
+                        android:textStyle="bold" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transaksi" android:textColor="#BCAAA4" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvCountTrans" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0x" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rata-rata" android:textColor="#BCAAA4" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvAvgTrans" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 0" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- PRODUK TERLARIS Section -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginTop="8dp" android:layout_marginBottom="12dp"
+                android:text="PRODUK TERLARIS" android:textColor="#8D6E63" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/llBestSeller" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" />
+
+            <!-- RIWAYAT TRANSAKSI Section -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginTop="24dp" android:layout_marginBottom="12dp"
+                android:text="RIWAYAT TRANSAKSI" android:textColor="#8D6E63" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/llHistory" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Navigation Float -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <LinearLayout android:id="@+id/navBeranda" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_home" app:tint="#8D6E63"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Beranda" android:textSize="10sp" android:textColor="#8D6E63"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/navKasir" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_coffee" app:tint="#8D6E63"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kasir" android:textSize="10sp" android:textColor="#8D6E63"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/navKeranjang" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                <FrameLayout android:layout_width="45dp" android:layout_height="32dp">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:src="@drawable/ic_cart_empty" app:tint="#8D6E63"/>
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Keranjang" android:textSize="10sp" android:textColor="#8D6E63"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/navLaporan" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_chart" app:tint="#BB6B24"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laporan" android:textSize="10sp" android:textColor="#BB6B24" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

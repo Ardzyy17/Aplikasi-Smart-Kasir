@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF3E0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#4E342E"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_badge"
+                    android:backgroundTint="#6D4C41"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_back_white"
+                    app:tint="@android:color/white" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_toEndOf="@id/btnBack"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tambah Produk Baru"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Isi detail produk di bawah"
+                        android:textColor="#BCAAA4"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Produk"
+                    android:textColor="#4E342E"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etNamaMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_search_header"
+                    android:backgroundTint="@android:color/white"
+                    android:hint="Contoh: Kopi Susu Gula Aren"
+                    android:paddingStart="16dp"
+                    android:textColor="#3E2723"
+                    android:textColorHint="#BCAAA4"
+                    android:textSize="14sp"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Harga"
+                    android:textColor="#4E342E"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_search_header"
+                    android:backgroundTint="@android:color/white"
+                    android:paddingHorizontal="16dp"
+                    android:layout_marginBottom="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:text="Rp"
+                        android:textColor="#8D6E63"/>
+                    <EditText
+                        android:id="@+id/etHarga"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="24dp"
+                        android:background="@android:color/transparent"
+                        android:gravity="end|center_vertical"
+                        android:inputType="number"
+                        android:text="0"
+                        android:textColor="#3E2723"
+                        android:textStyle="bold"/>
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kategori"
+                    android:textColor="#4E342E"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <RadioGroup
+                    android:id="@+id/rgKategori"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+                    <RadioButton
+                        android:id="@+id/rbMakanan"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Makanan"
+                        android:textColor="#3E2723"
+                        android:textSize="13sp"/>
+                    <RadioButton
+                        android:id="@+id/rbMinuman"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Minuman"
+                        android:checked="true"
+                        android:textColor="#3E2723"
+                        android:textSize="13sp"/>
+                    <RadioButton
+                        android:id="@+id/rbSnack"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Snack"
+                        android:textColor="#3E2723"
+                        android:textSize="13sp"/>
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stok Awal"
+                    android:textColor="#4E342E"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+
+                    <Button
+                        android:id="@+id/btnMinusStok"
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:text="-"
+                        android:backgroundTint="@android:color/white"
+                        android:textColor="#3E2723"
+                        app:cornerRadius="12dp"
+                        android:padding="0dp"/>
+
+                    <EditText
+                        android:id="@+id/etStok"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@drawable/bg_search_header"
+                        android:backgroundTint="@android:color/white"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:text="0"
+                        android:textColor="#3E2723"
+                        android:textStyle="bold"/>
+
+                    <Button
+                        android:id="@+id/btnPlusStok"
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:text="+"
+                        android:backgroundTint="#BB6B24"
+                        android:textColor="@android:color/white"
+                        app:cornerRadius="12dp"
+                        android:padding="0dp"/>
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Batas Stok Minimum"
+                        android:textColor="#4E342E"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tvMinStockValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:text="10"
+                        android:textColor="#BB6B24"
+                        android:textStyle="bold"/>
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Notifikasi peringatan muncul saat stok mencapai angka ini"
+                    android:textColor="#8D6E63"
+                    android:textSize="11sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="24dp">
+
+                    <Button
+                        android:id="@+id/btnMinusMinStok"
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:text="-"
+                        android:backgroundTint="@android:color/white"
+                        android:textColor="#3E2723"
+                        app:cornerRadius="12dp"
+                        android:padding="0dp"/>
+
+                    <EditText
+                        android:id="@+id/etMinStock"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@drawable/bg_search_header"
+                        android:backgroundTint="@android:color/white"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:text="10"
+                        android:textColor="#3E2723"
+                        android:textStyle="bold"/>
+
+                    <Button
+                        android:id="@+id/btnPlusMinStok"
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:text="+"
+                        android:backgroundTint="#3E2723"
+                        android:textColor="@android:color/white"
+                        app:cornerRadius="12dp"
+                        android:padding="0dp"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSimpanProduk"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:backgroundTint="#BB6B24"
+                    android:text="+ Tambah Barang"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="16dp" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Bottom Navigation -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="75dp"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+                <LinearLayout android:id="@+id/navBeranda" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_home" app:tint="#8D6E63"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Beranda" android:textSize="10sp" android:textColor="#8D6E63"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/navKasir" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_coffee" app:tint="#8D6E63"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kasir" android:textSize="10sp" android:textColor="#8D6E63"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/navKeranjang" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_cart_empty" app:tint="#8D6E63"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Keranjang" android:textSize="10sp" android:textColor="#8D6E63"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/navLaporan" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_chart" app:tint="#8D6E63"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laporan" android:textSize="10sp" android:textColor="#8D6E63"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

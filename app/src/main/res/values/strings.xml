@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">UAS_Pemrograman_Mobile</string>
+    <string name="empty_cart_summary">0 Jenis - 0 Item</string>
+    <string name="label_kembalian">Kembalian</string>
+    <string name="label_uang_kurang">Uang Kurang</string>
+    <string name="title_7_hari">Omzet 7 Hari Terakhir</string>
+    <string name="title_per_jam">Penjualan Per Jam Hari Ini</string>
+    <string name="title_produk">Omzet per Produk Hari Ini</string>
+    <string name="label_rp_currency">Rp %s</string>
+    <string name="label_item_count">%dx</string>
+    <string name="label_terjual_count">%d terjual</string>
+    <string name="label_trx_id">TRX-%s</string>
+    <string name="mock_total_omzet">Rp 77.000</string>
+    <string name="mock_trans_count">4x</string>
+    <string name="mock_avg_trans">Rp 19.250</string>
+    <string name="mock_date">Rabu, 8 Juli</string>
+</resources>
