@@ -15,6 +15,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -99,8 +100,17 @@ public class DashboardActivity extends AppCompatActivity {
     private void loadDashboardData() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
+        // Filter untuk Omzet Hari Ini (Mulai dari jam 00:00 hari ini)
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date startOfToday = cal.getTime();
+
         // 1. Fetch Transaksi
         db.collection("transactions")
+                .whereGreaterThanOrEqualTo("timestamp", startOfToday)
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {

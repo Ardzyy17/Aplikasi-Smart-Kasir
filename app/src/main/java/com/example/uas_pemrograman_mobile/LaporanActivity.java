@@ -1,5 +1,6 @@
 package com.example.uas_pemrograman_mobile;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -19,6 +20,7 @@ import com.google.firebase.firestore.Query;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -30,6 +32,8 @@ public class LaporanActivity extends AppCompatActivity {
 
     private TextView tvTotalOmzet, tvCountTrans, tvAvgTrans, tvDateLaporan;
     private LinearLayout llBestSeller, llHistory;
+    private View btnFilterTanggal;
+    private Calendar calendarFilter = Calendar.getInstance();
 
     private static final String TAG = "LaporanActivity";
 
@@ -44,17 +48,46 @@ public class LaporanActivity extends AppCompatActivity {
         tvDateLaporan = findViewById(R.id.tvDateLaporan);
         llBestSeller = findViewById(R.id.llBestSeller);
         llHistory = findViewById(R.id.llHistory);
+        btnFilterTanggal = findViewById(R.id.btnFilterTanggal);
 
         setupNavigation();
         
-        SimpleDateFormat sdf = new SimpleDateFormat("EEEE, d MMMM", new Locale("id", "ID"));
-        tvDateLaporan.setText(sdf.format(new Date()));
+        updateDateLabel();
+        
+        btnFilterTanggal.setOnClickListener(v -> showDatePicker());
         
         fetchFromServer();
     }
 
+    private void updateDateLabel() {
+        SimpleDateFormat sdf = new SimpleDateFormat("EEEE, d MMMM yyyy", new Locale("id", "ID"));
+        tvDateLaporan.setText(sdf.format(calendarFilter.getTime()));
+    }
+
+    private void showDatePicker() {
+        new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
+            calendarFilter.set(Calendar.YEAR, year);
+            calendarFilter.set(Calendar.MONTH, month);
+            calendarFilter.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+            updateDateLabel();
+            fetchFromServer();
+        }, calendarFilter.get(Calendar.YEAR), calendarFilter.get(Calendar.MONTH), calendarFilter.get(Calendar.DAY_OF_MONTH)).show();
+    }
+
     private void fetchFromServer() {
+        Calendar cal = (Calendar) calendarFilter.clone();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date startOfDay = cal.getTime();
+
+        cal.add(Calendar.DAY_OF_MONTH, 1);
+        Date endOfDay = cal.getTime();
+
         FirebaseFirestore.getInstance().collection("transactions")
+                .whereGreaterThanOrEqualTo("timestamp", startOfDay)
+                .whereLessThan("timestamp", endOfDay)
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
